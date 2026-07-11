@@ -1496,6 +1496,31 @@ input[aria-label="Terminal input"] {
   -webkit-user-select: none !important;
 }
 
+/* Desktop (Electron + VS Code): suppress Ghostty's internal editable surfaces
+   to prevent duplicate cursors when using IME (e.g., Chinese Pinyin).
+   On mobile, the data-hidden-input-overlay-active gate handles this, but
+   desktop does not set that attribute (useHiddenInputOverlay is false when
+   enableTouchScroll is false). Gating on .desktop-runtime class instead.
+   See: https://github.com/openchamber/openchamber/issues/1816 */
+html.desktop-runtime .terminal-viewport-container [contenteditable="true"],
+html.desktop-runtime .terminal-viewport-container textarea:not([data-terminal-hidden-input="true"]),
+html.desktop-runtime .terminal-viewport-container input:not([data-terminal-hidden-input="true"]) {
+  caret-color: transparent !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  opacity: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
 /* Mobile Terminal Optimizations */
 @media (max-width: 1024px) {
   .terminal-viewport-container {
