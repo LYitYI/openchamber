@@ -1496,29 +1496,21 @@ input[aria-label="Terminal input"] {
   -webkit-user-select: none !important;
 }
 
-/* Desktop (Electron + VS Code): suppress Ghostty's internal editable surfaces
-   to prevent duplicate cursors when using IME (e.g., Chinese Pinyin).
-   On mobile, the data-hidden-input-overlay-active gate handles this, but
-   desktop does not set that attribute (useHiddenInputOverlay is false when
-   enableTouchScroll is false). Gating on .desktop-runtime class instead.
+/* Desktop (Electron + VS Code): hide the native caret on the contenteditable
+   terminal container to prevent a duplicate cursor when using IME (e.g.,
+   Chinese Pinyin).
+   Ghostty-web sets contenteditable="true" on the container element itself
+   (the element passed to terminal.open()), not on a descendant. The browser
+   renders a native text caret there while Ghostty's canvas simultaneously
+   renders its own terminal cursor — creating a visible dual-cursor that is
+   especially distracting during IME composition.
+   We only hide the native caret; the contenteditable attribute must stay
+   active so the terminal can capture keyboard input on desktop. The
+   ghostty-web library already hides its own textarea with opacity:0 +
+   clip-path:inset(50%), so no additional textarea rules are needed.
    See: https://github.com/openchamber/openchamber/issues/1816 */
-html.desktop-runtime .terminal-viewport-container [contenteditable="true"],
-html.desktop-runtime .terminal-viewport-container textarea:not([data-terminal-hidden-input="true"]),
-html.desktop-runtime .terminal-viewport-container input:not([data-terminal-hidden-input="true"]) {
+html.desktop-runtime .terminal-viewport-container[contenteditable="true"] {
   caret-color: transparent !important;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-  background: transparent !important;
-  border: 0 !important;
-  outline: none !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  opacity: 0 !important;
-  font-size: 0 !important;
-  line-height: 0 !important;
-  pointer-events: none !important;
-  user-select: none !important;
-  -webkit-user-select: none !important;
 }
 
 /* Mobile Terminal Optimizations */
